@@ -94,9 +94,9 @@ em { font-style: normal; }
 .brand .lg.on-dark { display: block; }
 :root[data-theme="light"] .site-header:is(.scrolled, :has(.nav.open)) .lg.on-dark { display: none; }
 :root[data-theme="light"] .site-header:is(.scrolled, :has(.nav.open)) .lg.on-light { display: block; }
-.brand .wm { height: 62px; width: auto; display: block; }
-.brand .mono { display: none; height: 38px; width: auto; }
-@media (max-width: 480px) { .brand .wm { display: none; } .brand .mono { display: block; } }
+/* Brand logo: the RR monogram at every screen size */
+.brand .mono { display: block; height: 46px; width: auto; }
+@media (max-width: 480px) { .brand .mono { height: 40px; } }
 :root[data-theme="light"] .only-dark, :root[data-theme="dark"] .only-light { display: none; }
 .nav { display: flex; align-items: center; gap: 2rem; order: 2; }
 .header-tools { display: flex; align-items: center; gap: .4rem; order: 3; }
@@ -280,7 +280,7 @@ em { font-style: normal; }
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; padding: 2.2rem 0; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
-.footer-logo img { height: 72px; width: auto; }
+.footer-logo img { height: 64px; width: auto; }
 .footer-inner p { margin: 0; }
 .footer-inner strong { color: var(--text); font-weight: 600; }
 
