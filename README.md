@@ -15,7 +15,7 @@ No build step. Open `index.html` in a browser to preview. Hosted on GitHub Pages
 - `index.html`: all page content
 - `styles.css`: theme tokens (dark and light), layout, motion
 - `main.js`: theme toggle, menu, reveals, magnetic buttons, form
-- `assets/logo.svg`, `favicon.svg`: placeholder RR mark; swap in the real logo when available
+- `assets/brand/`: the Arch logo (compact for the header, full for the footer; `-dark` = white version for dark backgrounds, `-light` = black version for light backgrounds), RR monogram (mobile header, hero) and favicons
 
 ## Adding real photos
 - Hero: replace the `<div class="hero-visual">` block with `<img class="hero-photo" src="assets/hero.jpg" alt="...">`

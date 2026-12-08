@@ -20,7 +20,9 @@
   <meta property="og:title" content="Richie-R Projects">
   <meta property="og:description" content="Marketing • Public Relations • Printing • Branding. Your Brand. Our Creativity. Greater Visibility.">
   <meta property="og:type" content="website">
+  <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand/favicon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -31,6 +33,9 @@
     "@type": "LocalBusiness",
     "name": "Richie-R Projects",
     "legalName": "Richard Radebe Projects (Pty) Ltd",
+    "url": "https://richieradebe07-ops.github.io/richie-r-projects-website/",
+    "logo": "https://richieradebe07-ops.github.io/richie-r-projects-website/assets/brand/favicon-512.png",
+    "image": "https://richieradebe07-ops.github.io/richie-r-projects-website/assets/brand/favicon-512.png",
     "slogan": "Your Brand. Our Creativity. Greater Visibility.",
     "description": "Creative marketing, public relations, printing and branding company.",
     "telephone": "+27731560260",
@@ -59,8 +64,14 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="Richie-R Projects home">
-        <img src="assets/logo.svg" alt="" width="38" height="38">
-        <span class="brand-text"><strong>RICHIE-R</strong><small>PROJECTS</small></span>
+        <span class="lg on-dark">
+          <img class="wm" src="assets/brand/richie-r-logo-compact-dark.svg" alt="" width="140" height="50">
+          <img class="mono" src="assets/brand/richie-r-monogram-dark.svg" alt="" width="53" height="40">
+        </span>
+        <span class="lg on-light">
+          <img class="wm" src="assets/brand/richie-r-logo-compact-light.svg" alt="" width="140" height="50">
+          <img class="mono" src="assets/brand/richie-r-monogram-light.svg" alt="" width="53" height="40">
+        </span>
       </a>
       <div class="header-tools">
           <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme">
@@ -109,11 +120,8 @@
             <ellipse cx="300" cy="260" rx="250" ry="260" fill="url(#backlight)"/>
             <linearGradient id="beamg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3b42" stop-opacity=".22"/><stop offset=".7" stop-color="#ff3b42" stop-opacity="0"/></linearGradient>
             <g class="beam"><path d="M300 -20 L230 520 L370 520 Z" fill="url(#beamg)"/></g>
-            <g font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="330" letter-spacing="-28">
-              <text x="62" y="430" fill="#D71920" filter="url(#soft)" opacity=".7">RR</text>
-              <text x="74" y="442" fill="#0b0b0d">RR</text><text x="71" y="439" fill="#0e0e10">RR</text><text x="68" y="436" fill="#121215">RR</text><text x="65" y="433" fill="#16161a">RR</text>
-              <text x="62" y="430" fill="url(#face)" stroke="url(#rim)" stroke-width="2.5">RR</text>
-            </g>
+            <filter id="rimglow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="#ff2a32" flood-opacity=".55"/><feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#000" flood-opacity=".6"/></filter>
+            <image href="assets/brand/richie-r-monogram-dark.svg" x="50" y="150" width="420" height="315" filter="url(#rimglow)"/>
             <ellipse cx="270" cy="470" rx="210" ry="16" fill="#000" opacity=".55" filter="url(#soft)"/>
           </svg>
         </div>
@@ -329,6 +337,10 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
+      <div class="footer-logo">
+        <img class="only-dark" src="assets/brand/richie-r-logo-dark.svg" alt="Richie-R Projects" width="220" height="91" loading="lazy">
+        <img class="only-light" src="assets/brand/richie-r-logo-light.svg" alt="Richie-R Projects" width="220" height="91" loading="lazy">
+      </div>
       <p><strong>Richard Radebe Projects (Pty) Ltd</strong><br>Reg. No. 2023/872730/07</p>
       <p>Marketing · Printing · Branding</p>
       <p>&copy; <span id="year">2026</span> Richie-R Projects</p>
