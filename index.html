@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    /* Theme before first paint: no flash of the wrong theme. Only an explicit override is stored. */
+    (function () {
+      var d = document.documentElement, t = null;
+      try { t = localStorage.getItem('rr-theme'); } catch (e) {}
+      if (t === 'light' || t === 'dark') {
+        d.setAttribute('data-theme', t);
+        document.querySelector('meta[name="color-scheme"]').content = t;
+      }
+      d.classList.add('js');
+    })();
+  </script>
+
+  <title>Richie-R Projects | Marketing, PR, Printing &amp; Branding in Pietermaritzburg</title>
+  <meta name="description" content="Richie-R Projects is a creative marketing, public relations, printing and branding company in Scottsville, Pietermaritzburg. Wall murals, vehicle branding, shopfront signage, banners, apparel and more.">
+  <link rel="canonical" href="https://richieradebe07-ops.github.io/Richie-r-projects-website/">
+  <meta name="theme-color" content="#F6F5F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Richie-R Projects">
+  <meta property="og:title" content="Richie-R Projects | Your Brand. Our Creativity. Greater Visibility.">
+  <meta property="og:description" content="Creative marketing, public relations, printing and branding in Pietermaritzburg. From concept, to creation, to visibility.">
+  <meta property="og:url" content="https://richieradebe07-ops.github.io/Richie-r-projects-website/">
+  <meta property="og:image" content="https://richieradebe07-ops.github.io/Richie-r-projects-website/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Richie-R Projects: Your Brand. Our Creativity. Greater Visibility.">
+  <meta property="og:locale" content="en_ZA">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/logo-mark.svg">
+  <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/images/hero-subject.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://richieradebe07-ops.github.io/Richie-r-projects-website/#business",
+    "name": "Richie-R Projects",
+    "legalName": "Richard Radebe Projects (Pty) Ltd",
+    "description": "A creative marketing, public relations and branding company helping businesses, organisations and brands build visibility, strengthen their identity and connect with their target audiences.",
+    "slogan": "Your Brand. Our Creativity. Greater Visibility.",
+    "url": "https://richieradebe07-ops.github.io/Richie-r-projects-website/",
+    "logo": "https://richieradebe07-ops.github.io/Richie-r-projects-website/assets/images/logo-mark.svg",
+    "image": "https://richieradebe07-ops.github.io/Richie-r-projects-website/assets/images/og-image.jpg",
+    "telephone": "+27731560260",
+    "email": "Hlubi.rrc@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "66 Washington Road, Scottsville",
+      "addressLocality": "Pietermaritzburg",
+      "postalCode": "3201",
+      "addressCountry": "ZA"
+    },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=66+Washington+Road%2C+Scottsville%2C+Pietermaritzburg%2C+3201",
+    "identifier": {
+      "@type": "PropertyValue",
+      "propertyID": "Company Registration Number",
+      "value": "2023/872730/07"
+    },
+    "knowsAbout": ["Marketing and promotions", "Public relations", "Printing and promotional materials", "Branding and advertising", "Signage", "Vehicle branding", "Wall murals", "Large-format printing"],
+    "makesOffer": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Marketing & Promotions"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Public Relations & Communications"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Printing & Promotional Materials"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Branding & Advertising"}}
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a class="brand" href="#top">
+        <img class="brand__mark" src="assets/images/logo-mark.svg" alt="" width="40" height="40">
+        <span class="brand__word"><strong>Richie-R</strong><small>Projects</small></span>
+      </a>
+
+      <nav class="nav__links" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#approach">Approach</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" data-theme-toggle>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g></svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm nav__cta magnetic" href="#contact">
+          <span>Get a quote</span>
+          <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="#about"><span>01</span>About</a>
+      <a href="#services"><span>02</span>Services</a>
+      <a href="#approach"><span>03</span>Approach</a>
+      <a href="#work"><span>04</span>Work</a>
+      <a href="#contact"><span>05</span>Contact</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a href="tel:+27731560260">(+27) 73 1560 260</a>
+      <a href="mailto:Hlubi.rrc@gmail.com">Hlubi.rrc@gmail.com</a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__panel">
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="hero__grid" aria-hidden="true"></div>
+
+        <div class="hero__content">
+          <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>Marketing · <span class="eb-long">Public Relations</span><span class="eb-short" aria-hidden="true">PR</span> · Printing · Branding</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="line"><span>Your brand.</span></span>
+            <span class="line"><span>Our creativity.</span></span>
+            <span class="line"><span>Greater <em>visibility.</em></span></span>
+          </h1>
+          <div class="hero__intro">
+          <p class="hero__lede reveal">A creative marketing, public relations and branding company helping businesses, organisations and brands build visibility, strengthen their identity and connect with their target audiences.</p>
+          <div class="hero__ctas reveal">
+            <a class="btn btn--primary magnetic" href="#contact">
+              <span>Get a quote</span>
+              <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </a>
+            <a class="btn btn--ghost magnetic" href="#services">
+              <span>Our services</span>
+              <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+            </a>
+          </div>
+          </div>
+        </div>
+
+        <div class="hero__media">
+          <!-- PLACEHOLDER: replace assets/images/hero-subject.webp with a cut-out (transparent background) photo. -->
+          <img class="hero__subject" src="assets/images/hero-subject.webp" alt="Illuminated Richie-R Projects RR signage letters with a red rim light" width="1000" height="837" fetchpriority="high" decoding="async">
+
+          <div class="float-card float-card--steps reveal" style="--d:.5s">
+            <p class="float-card__label">How we work</p>
+            <ol class="steps">
+              <li><span>01</span>From concept</li>
+              <li><span>02</span>To creation</li>
+              <li><span>03</span>To visibility</li>
+            </ol>
+          </div>
+
+          <a class="float-card float-card--call reveal" style="--d:.65s" href="tel:+27731560260">
+            <span class="float-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg></span>
+            <span><small>Call us</small><strong>(+27) 73 1560 260</strong></span>
+          </a>
+        </div>
+
+        <ol class="hero__services" aria-label="Our services">
+          <li><a href="#svc-marketing"><span class="num">#01</span><span class="name">Marketing &amp; Promotions</span></a></li>
+          <li><a href="#svc-pr"><span class="num">#02</span><span class="name">Public Relations</span></a></li>
+          <li><a href="#svc-print"><span class="num">#03</span><span class="name">Printing &amp; Promotional Materials</span></a></li>
+          <li><a href="#svc-branding"><span class="num">#04</span><span class="name">Branding &amp; Advertising</span></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-label="What we produce">
+      <div class="marquee__track">
+        <ul class="marquee__list">
+          <li>Wall murals</li><li>Vehicle branding</li><li>Shopfront signage</li><li>Large-format print</li><li>Banners</li><li>Brochures</li><li>Business cards</li><li>T-shirts &amp; caps</li><li>Event branding</li><li>Product launches</li><li>Roadshows</li><li>Media liaison</li>
+        </ul>
+        <ul class="marquee__list" aria-hidden="true">
+          <li>Wall murals</li><li>Vehicle branding</li><li>Shopfront signage</li><li>Large-format print</li><li>Banners</li><li>Brochures</li><li>Business cards</li><li>T-shirts &amp; caps</li><li>Event branding</li><li>Product launches</li><li>Roadshows</li><li>Media liaison</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ WHO WE ARE ============ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div>
+          <p class="label reveal">Who we are</p>
+          <h2 class="display" id="about-title">
+            <span class="line"><span>Creative thinking.</span></span>
+            <span class="line"><span>Strategic marketing.</span></span>
+            <span class="line"><span><em>Practical execution.</em></span></span>
+          </h2>
+        </div>
+        <div class="about__body">
+          <p class="lead reveal">Richie-R Projects is a creative marketing, public relations and branding company focused on helping businesses, organisations and brands build visibility, strengthen their identity and connect with their target audiences.</p>
+          <p class="reveal">We combine creative thinking, strategic marketing and practical execution to deliver solutions that help brands stand out.</p>
+          <p class="about__legal reveal">Richard Radebe Projects (Pty) Ltd <span aria-hidden="true">·</span> Reg. No. 2023/872730/07</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <ol class="journey" aria-label="Our process">
+          <li class="journey__step reveal"><span class="journey__num">01</span><span class="journey__word">From concept</span></li>
+          <li class="journey__step reveal" style="--d:.1s"><span class="journey__num">02</span><span class="journey__word">To creation</span></li>
+          <li class="journey__step reveal" style="--d:.2s"><span class="journey__num">03</span><span class="journey__word">To visibility</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="label reveal">What we do</p>
+          <h2 class="display" id="services-title">
+            <span class="line"><span>An integrated range of services</span></span>
+            <span class="line"><span>to support <em>your brand.</em></span></span>
+          </h2>
+        </div>
+
+        <div class="services__grid">
+          <article class="svc-card reveal" id="svc-marketing">
+            <header class="svc-card__head">
+              <span class="svc-card__num">#01</span>
+              <span class="svc-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l6 5V5L6 10H3Z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 6a8.5 8.5 0 0 1 0 12"/></svg></span>
+            </header>
+            <h3>Marketing &amp; Promotions</h3>
+            <p class="svc-card__sum">Campaigns, brand awareness, promotional activations, roadshows, product launches and community marketing.</p>
+            <ul class="ticks">
+              <li>Marketing strategy and campaign development</li>
+              <li>Brand awareness campaigns</li>
+              <li>Promotional activations and roadshows</li>
+              <li>Product launches and experiential marketing</li>
+              <li>Community and township marketing</li>
+              <li>Event marketing and promotions</li>
+            </ul>
+          </article>
+
+          <article class="svc-card reveal" id="svc-pr" style="--d:.08s">
+            <header class="svc-card__head">
+              <span class="svc-card__num">#02</span>
+              <span class="svc-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
+            </header>
+            <h3>Public Relations &amp; Communications</h3>
+            <p class="svc-card__sum">Publicity, corporate communications, media liaison, brand messaging and campaign communication.</p>
+            <ul class="ticks">
+              <li>Public relations and publicity</li>
+              <li>Corporate communications</li>
+              <li>Media liaison</li>
+              <li>Brand messaging and positioning</li>
+              <li>Promotional content development</li>
+              <li>Campaign communication</li>
+            </ul>
+          </article>
+
+          <article class="svc-card svc-card--wide reveal" id="svc-print">
+            <header class="svc-card__head">
+              <span class="svc-card__num">#03</span>
+              <span class="svc-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><path d="M7 14h10v7H7z"/></svg></span>
+            </header>
+            <h3>Printing &amp; Promotional Materials</h3>
+            <p class="svc-card__sum">Helping your brand show up consistently across every touchpoint.</p>
+            <div class="svc-groups">
+              <div>
+                <h4>Paper &amp; corporate print</h4>
+                <ul class="ticks"><li>Flyers</li><li>Leaflets</li><li>Posters</li><li>Brochures</li><li>Business cards</li><li>Company profiles</li></ul>
+              </div>
+              <div>
+                <h4>Banners &amp; signage</h4>
+                <ul class="ticks"><li>Telescopic banners</li><li>Promotional banners</li><li>Signage</li><li>Display materials</li></ul>
+              </div>
+              <div>
+                <h4>Apparel &amp; merchandise</h4>
+                <ul class="ticks"><li>T-shirts</li><li>Caps</li><li>Bucket hats</li><li>Branded uniforms</li><li>Promotional items</li></ul>
+              </div>
+            </div>
+            <p class="svc-card__foot">From everyday print to campaign-ready branding.</p>
+          </article>
+
+          <article class="svc-card svc-card--wide reveal" id="svc-branding">
+            <header class="svc-card__head">
+              <span class="svc-card__num">#04</span>
+              <span class="svc-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6M8 10h8"/></svg></span>
+            </header>
+            <h3>Branding &amp; Advertising</h3>
+            <p class="svc-card__sum">Creating a strong physical presence for your brand.</p>
+            <ul class="ticks ticks--cols">
+              <li>Wall murals and advertising wall paintings</li>
+              <li>Vehicle branding</li>
+              <li>Shopfront branding and signage</li>
+              <li>Office, window and glass-panel branding</li>
+              <li>Building and outdoor advertising</li>
+              <li>Event, gazebo and promotional-space branding</li>
+              <li>Large-format printing and promotional displays</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BANNER ============ -->
+    <section class="banner-wrap" aria-labelledby="banner-title">
+      <div class="banner">
+        <div class="banner__rings" aria-hidden="true"></div>
+        <h2 class="banner__title" id="banner-title">
+          <span class="line"><span>Make your brand</span></span>
+          <span class="line"><span>unmissable.</span></span>
+        </h2>
+        <div class="banner__foot">
+          <p class="reveal">On walls, vehicles, windows, events and more.</p>
+          <a class="btn btn--light magnetic reveal" href="#contact">
+            <span>Start your project</span>
+            <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APPROACH ============ -->
+    <section class="section approach" id="approach" aria-labelledby="approach-title">
+      <div class="container approach__grid">
+        <div class="approach__aside">
+          <p class="label reveal">Our approach</p>
+          <h2 class="display display--sm" id="approach-title">
+            <span class="line"><span>A practical,</span></span>
+            <span class="line"><span>collaborative approach</span></span>
+            <span class="line"><span>to making brands</span></span>
+            <span class="line"><span><em>more visible.</em></span></span>
+          </h2>
+        </div>
+
+        <div class="approach__main">
+          <p class="statement" data-scrub>We believe effective marketing is about more than simply making a brand visible. It is about creating <mark>recognition</mark>, building <mark>relationships</mark> and leaving a <mark>lasting impression.</mark></p>
+
+          <div class="vm">
+            <article class="vm__card reveal">
+              <p class="label label--plain">Our vision</p>
+              <p>To become a recognised and trusted marketing, public relations and branding company, known for <strong>creativity, innovation, quality service</strong> and <strong>impactful brand solutions.</strong></p>
+            </article>
+            <article class="vm__card reveal" style="--d:.1s">
+              <p class="label label--plain">Our mission</p>
+              <p>To provide <strong>accessible, innovative and effective</strong> marketing, communication, printing and branding solutions that <strong>empower</strong> businesses and organisations.</p>
+            </article>
+          </div>
+
+          <div class="why">
+            <h3 class="why__title reveal">Why choose us</h3>
+            <ol class="why__list">
+              <li class="reveal"><span>01</span>Integrated services</li>
+              <li class="reveal"><span>02</span>Creative thinking</li>
+              <li class="reveal"><span>03</span>Client-focused solutions</li>
+              <li class="reveal"><span>04</span>Flexible options</li>
+              <li class="reveal"><span>05</span>Support from concept to execution</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTFOLIO ============ -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="label reveal">Portfolio</p>
+            <h2 class="display" id="work-title">
+              <span class="line"><span>Your brand, on every</span></span>
+              <span class="line"><span><em>surface that matters.</em></span></span>
+            </h2>
+          </div>
+          <p class="section-head__note reveal">On walls, vehicles, shopfronts, events, apparel and print. Talk to us about yours.</p>
+        </div>
+
+        <!-- PLACEHOLDERS: swap each image in assets/images/ for a real project photo (same filename), and update the caption and alt text. -->
+        <div class="work__grid" role="region" aria-label="Portfolio gallery, scroll sideways on small screens" tabindex="0">
+          <figure class="work-card work-card--tall reveal">
+            <div class="work-card__media"><img src="assets/images/portfolio-01-wall-mural.jpg" alt="Wall mural project (placeholder image)" width="960" height="1200" loading="lazy" decoding="async"></div>
+            <figcaption><span class="work-card__tag">#04 Branding &amp; Advertising</span><span class="work-card__title">Wall murals</span></figcaption>
+          </figure>
+          <figure class="work-card reveal" style="--d:.08s">
+            <div class="work-card__media"><img src="assets/images/portfolio-02-vehicle-branding.jpg" alt="Vehicle branding project (placeholder image)" width="960" height="1200" loading="lazy" decoding="async"></div>
+            <figcaption><span class="work-card__tag">#04 Branding &amp; Advertising</span><span class="work-card__title">Vehicle branding</span></figcaption>
+          </figure>
+          <figure class="work-card work-card--tall reveal" style="--d:.16s">
+            <div class="work-card__media"><img src="assets/images/portfolio-03-shopfront-signage.jpg" alt="Shopfront signage project (placeholder image)" width="960" height="1200" loading="lazy" decoding="async"></div>
+            <figcaption><span class="work-card__tag">#04 Branding &amp; Advertising</span><span class="work-card__title">Shopfront signage</span></figcaption>
+          </figure>
+          <figure class="work-card reveal">
+            <div class="work-card__media"><img src="assets/images/portfolio-04-event-branding.jpg" alt="Event and gazebo branding project (placeholder image)" width="960" height="1200" loading="lazy" decoding="async"></div>
+            <figcaption><span class="work-card__tag">#04 Branding &amp; Advertising</span><span class="work-card__title">Event &amp; gazebo branding</span></figcaption>
+          </figure>
+          <figure class="work-card reveal" style="--d:.08s">
+            <div class="work-card__media"><img src="assets/images/portfolio-05-apparel-merchandise.jpg" alt="Branded apparel and merchandise project (placeholder image)" width="960" height="1200" loading="lazy" decoding="async"></div>
+            <figcaption><span class="work-card__tag">#03 Printing &amp; Promotional</span><span class="work-card__title">Apparel &amp; merchandise</span></figcaption>
+          </figure>
+          <figure class="work-card work-card--wide reveal" style="--d:.16s">
+            <div class="work-card__media"><img src="assets/images/portfolio-06-print-collateral.jpg" alt="Printed brochures, flyers and business cards (placeholder image)" width="960" height="1200" loading="lazy" decoding="async"></div>
+            <figcaption><span class="work-card__tag">#03 Printing &amp; Promotional</span><span class="work-card__title">Corporate print</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div class="contact__intro">
+          <p class="label reveal">Get in touch</p>
+          <h2 class="display display--xl" id="contact-title">
+            <span class="line"><span>Let’s build</span></span>
+            <span class="line"><span><em>your brand.</em></span></span>
+          </h2>
+          <p class="lead reveal">Your Brand. Our Creativity. Greater Visibility.</p>
+
+          <ul class="contact-list">
+            <li class="reveal">
+              <a class="contact-item" href="tel:+27731560260">
+                <span class="contact-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg></span>
+                <span><small>Call</small><strong>(+27) 73 1560 260</strong></span>
+                <span class="contact-item__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+              </a>
+            </li>
+            <li class="reveal" style="--d:.06s">
+              <a class="contact-item" href="mailto:Hlubi.rrc@gmail.com">
+                <span class="contact-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg></span>
+                <span><small>Email</small><strong>Hlubi.rrc@gmail.com</strong></span>
+                <span class="contact-item__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+              </a>
+            </li>
+            <li class="reveal" style="--d:.12s">
+              <a class="contact-item" href="https://wa.me/27731560260" target="_blank" rel="noopener">
+                <span class="contact-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.4 19L4 20Z"/><path d="M9.2 8.6c.3 2.6 2.4 4.9 5.2 5.6l1-1.1-1.6-.9-.7.6c-.9-.4-1.7-1.2-2.1-2.1l.6-.7-.9-1.6-1.5.2Z"/></svg></span>
+                <span><small>WhatsApp</small><strong>Chat with us</strong></span>
+                <span class="contact-item__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+              </a>
+            </li>
+            <li class="reveal" style="--d:.18s">
+              <a class="contact-item" href="https://www.google.com/maps/search/?api=1&amp;query=66+Washington+Road%2C+Scottsville%2C+Pietermaritzburg%2C+3201" target="_blank" rel="noopener">
+                <span class="contact-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+                <span><small>Visit · Open in Google Maps</small><strong>66 Washington Road, Scottsville, Pietermaritzburg, 3201</strong></span>
+                <span class="contact-item__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <form class="quote reveal" id="quote-form" novalidate>
+          <div class="quote__head">
+            <h3>Request a quote</h3>
+            <p>Tell us about your project and we’ll get back to you.</p>
+          </div>
+
+          <div class="field">
+            <label for="q-name">Your name <span aria-hidden="true">*</span></label>
+            <input id="q-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="q-phone">Phone <span aria-hidden="true">*</span></label>
+              <input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+            </div>
+            <div class="field">
+              <label for="q-email">Email <span class="opt">(optional)</span></label>
+              <input id="q-email" name="email" type="email" autocomplete="email">
+            </div>
+          </div>
+          <div class="field">
+            <label for="q-service">Service</label>
+            <div class="select">
+              <select id="q-service" name="service">
+                <option>Marketing &amp; Promotions</option>
+                <option>Public Relations &amp; Communications</option>
+                <option>Printing &amp; Promotional Materials</option>
+                <option>Branding &amp; Advertising</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="q-message">Project details <span aria-hidden="true">*</span></label>
+            <textarea id="q-message" name="message" rows="4" required placeholder="What do you need, how many, and by when?"></textarea>
+          </div>
+
+          <div class="quote__actions">
+            <button class="btn btn--primary magnetic" type="submit" value="whatsapp">
+              <span>Send via WhatsApp</span>
+              <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </button>
+            <button class="btn btn--ghost magnetic" type="submit" value="email">
+              <span>Send via email</span>
+              <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+            </button>
+          </div>
+          <p class="quote__note">Your message opens in WhatsApp or your email app, ready to send. Nothing is stored on this website.</p>
+          <p class="quote__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <a class="brand" href="#top">
+          <img class="brand__mark" src="assets/images/logo-mark.svg" alt="" width="40" height="40">
+          <span class="brand__word"><strong>Richie-R</strong><small>Projects</small></span>
+        </a>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#approach">Approach</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <p class="footer__word" aria-hidden="true">Richie-R Projects</p>
+      <div class="footer__bottom">
+        <p>Richard Radebe Projects (Pty) Ltd · Reg. No. 2023/872730/07</p>
+        <p>© <span data-year>2026</span> Richie-R Projects. Marketing · Printing · Branding.</p>
+        <a class="footer__top-link" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-fab" href="https://wa.me/27731560260" target="_blank" rel="noopener" aria-label="Chat with Richie-R Projects on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.3 28.8l6.6-1.7A12.7 12.7 0 1 0 16 3.2Zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.5 10.5 0 1 1 16 26.4Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.8 5.1c2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.3Z"/></svg>
+  </a>
+
+  <script src="assets/js/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
