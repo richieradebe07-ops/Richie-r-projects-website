@@ -59,6 +59,17 @@
   </script>
 </head>
 <body>
+  <!-- Fixed neon sign behind the page: tubes light up in a flowing motion -->
+  <div class="neon-bg" aria-hidden="true">
+    <div class="neon-sign">
+      <span class="neon-wash"></span>
+      <span class="neon-glow-wrap neon-halo"><span class="neon-glow neon-name"></span><span class="neon-glow neon-script"></span></span>
+      <span class="neon-glow-wrap"><span class="neon-glow neon-name"></span><span class="neon-glow neon-script"></span></span>
+      <span class="neon-glow-wrap neon-edge"><span class="neon-glow neon-name"></span><span class="neon-glow neon-script"></span></span>
+      <span class="neon-tube neon-name"></span>
+      <span class="neon-tube neon-script"></span>
+    </div>
+  </div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -248,16 +259,34 @@
         <div class="section-head reveal">
           <p class="label">Selected work</p>
           <h2>Where your brand <span class="accent">shows up.</span></h2>
-          <p class="note">Project photos coming soon.</p>
+          <p class="note">Example concepts showing how your brand could look. Real project photos coming soon.</p>
         </div>
-        <!-- To add a photo: put the image in assets/work/ and add  style="--img:url('assets/work/your-photo.jpg')"  to the <figure>. -->
+        <!-- To swap in a real project photo: put it in assets/work/ and change the <img> src and alt. -->
         <div class="gallery">
-          <figure class="tile parallax tile-wide reveal"><figcaption><span>Branding &amp; Advertising</span>Wall murals</figcaption></figure>
-          <figure class="tile parallax reveal"><figcaption><span>Branding &amp; Advertising</span>Vehicle branding</figcaption></figure>
-          <figure class="tile parallax reveal"><figcaption><span>Branding &amp; Advertising</span>Shopfront signage</figcaption></figure>
-          <figure class="tile parallax reveal"><figcaption><span>Marketing</span>Activations &amp; events</figcaption></figure>
-          <figure class="tile parallax reveal"><figcaption><span>Printing</span>Apparel &amp; merchandise</figcaption></figure>
-          <figure class="tile parallax tile-full reveal"><figcaption><span>Printing</span>Banners &amp; large-format print</figcaption></figure>
+          <figure class="tile reveal">
+            <img src="assets/work/portfolio-wall-mural.webp" alt="Example wall mural: the Richie R Projects logo spray-painted on a white street wall, with a ladder and paint buckets below" width="1600" height="1000" loading="lazy">
+            <figcaption><span>Branding &amp; Advertising</span>Wall murals</figcaption>
+          </figure>
+          <figure class="tile reveal">
+            <img src="assets/work/portfolio-vehicle-branding.webp" alt="Example vehicle branding: a white panel van with the Richie R Projects logo, its lettering finished in a checkered finish-line pattern" width="1600" height="1000" loading="lazy">
+            <figcaption><span>Branding &amp; Advertising</span>Vehicle branding</figcaption>
+          </figure>
+          <figure class="tile reveal">
+            <img src="assets/work/portfolio-shopfront-signage.webp" alt="Example shopfront signage: an illuminated RR monogram on a black fascia above a shop window at dusk" width="1600" height="1000" loading="lazy">
+            <figcaption><span>Branding &amp; Advertising</span>Shopfront signage</figcaption>
+          </figure>
+          <figure class="tile reveal">
+            <img src="assets/work/portfolio-event-branding.webp" alt="Example event branding: a red gazebo with white RR monograms and two pull-up banners with the pillar R mark" width="1600" height="1000" loading="lazy">
+            <figcaption><span>Marketing</span>Activations &amp; events</figcaption>
+          </figure>
+          <figure class="tile reveal">
+            <img src="assets/work/portfolio-apparel-merchandise.webp" alt="Example apparel: a black T-shirt with the Richie R Projects logo across the chest and a white T-shirt with the RR monogram on the left chest, on hangers" width="1600" height="1000" loading="lazy">
+            <figcaption><span>Printing</span>Apparel &amp; merchandise</figcaption>
+          </figure>
+          <figure class="tile reveal">
+            <img src="assets/work/portfolio-large-format.webp" alt="Example large-format print: a roadside billboard at sunset with the Richie R Projects logo and the tagline Your Brand. Our Creativity. Greater Visibility." width="1600" height="1000" loading="lazy">
+            <figcaption><span>Printing</span>Banners &amp; large-format print</figcaption>
+          </figure>
         </div>
       </div>
     </section>
