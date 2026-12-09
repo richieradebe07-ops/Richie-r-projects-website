@@ -20,4 +20,4 @@ No build step. Open `index.html` in a browser to preview. Hosted on GitHub Pages
 
 ## Adding real photos
 - Hero: replace the `<div class="hero-visual">` block with `<img class="hero-photo" src="assets/hero.jpg" alt="...">`
-- Work gallery: the six tiles show illustrated example concepts from `assets/work/` (made by `tools/make-example-images.py`). To show a real project, put the photo in `assets/work/` and change that tile's `<img>` src and alt.
+- Work gallery: the six tiles show realistic example concepts from `assets/work/`: AI-generated blank photos with the exact logos composited on by `tools/composite-photos.py`. To show a real project, put the photo in `assets/work/` and change that tile's `<img>` src and alt.
