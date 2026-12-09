@@ -6,6 +6,7 @@ No build step. Open `index.html` in a browser to preview. Hosted on GitHub Pages
 
 ## Features
 - Light and dark mode: follows the visitor's system setting, toggle in the header, choice remembered
+- Fixed neon "Richie R Projects" sign behind the page whose tubes light up in a flowing motion (static for reduced-motion visitors)
 - Glowing rounded hero panel, floating info cards, numbered service strip, pill buttons with arrow icons
 - Motion: word-by-word headline reveals, fade-up on scroll, magnetic buttons, cursor glow on cards, scrolling marquee, parallax gallery (CSS scroll-driven animations). All motion switches off for visitors who prefer reduced motion.
 - Quote form (opens an email to Hlubi.rrc@gmail.com), WhatsApp button, click-to-call, Google Maps link
@@ -19,4 +20,4 @@ No build step. Open `index.html` in a browser to preview. Hosted on GitHub Pages
 
 ## Adding real photos
 - Hero: replace the `<div class="hero-visual">` block with `<img class="hero-photo" src="assets/hero.jpg" alt="...">`
-- Work gallery: put images in `assets/work/` and add `style="--img:url('assets/work/photo.jpg')"` to a `<figure class="tile ...">`
+- Work gallery: the six tiles show illustrated example concepts from `assets/work/` (made by `tools/make-example-images.py`). To show a real project, put the photo in `assets/work/` and change that tile's `<img>` src and alt.
