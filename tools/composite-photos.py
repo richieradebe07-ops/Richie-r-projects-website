@@ -1,6 +1,6 @@
 # Composites the exact Richie R logos onto blank photoreal base photos.
-# Bases (2496x1664) live in project files: website/photo-bases/. Logo PNGs are rendered from assets/brand + branding/name-logo SVGs.
-# Usage: python3 tools/composite-photos.py van shop event wall
+# Bases live in project files: website/photo-bases/. Logo PNGs are rendered from the brand SVGs.
+# Usage: python3 tools/composite-photos.py van shop event wall billboard shirts
 import numpy as np, random
 from PIL import Image, ImageFilter, ImageDraw, ImageChops
 L='/tmp/logopng/'; P='/tmp/photos/'; OUT='/tmp/comp/'
@@ -171,6 +171,73 @@ def wall():
     art = Image.alpha_composite(art, drip.filter(ImageFilter.GaussianBlur(1.3)))
     base = place(base, art, x, y, spec=0.15, blur=0.5)
     return finish(base, 40, 'mural')
+
+
+# ---------- BILLBOARD + SHIRTS (low-res uploads, rounded screenshot corners cropped) ----------
+def persp_coeffs(dst, src):
+    A=[];B=[]
+    for (x,y),(u,v) in zip(dst,src):
+        A.append([x,y,1,0,0,0,-u*x,-u*y]); B.append(u)
+        A.append([0,0,0,x,y,1,-v*x,-v*y]); B.append(v)
+    return np.linalg.solve(np.array(A,float), np.array(B,float)).tolist()
+
+def billboard_art():
+    W,H = 1920, 560
+    art = Image.new('RGBA', (W,H), (23,23,23,255)); d = ImageDraw.Draw(art)
+    lg = logo('richie-r-logo-compact-dark.png', h=330)
+    art.alpha_composite(lg, (90, (H-lg.height)//2))
+    d.rectangle([90+lg.width+70, 130, 90+lg.width+76, H-130], fill=(215,25,32,255))
+    fb = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 70)
+    tx = 90+lg.width+130
+    d.text((tx,140), 'Your Brand.', font=fb, fill=(255,255,255,255))
+    d.text((tx,230), 'Our Creativity.', font=fb, fill=(255,255,255,255))
+    d.text((tx,320), 'Greater Visibility.', font=fb, fill=(215,25,32,255))
+    return art
+
+def billboard():
+    src = Image.open(P+'u2.jpg').convert('RGB')
+    quad = [(283,96),(733,137),(730,264),(276,240)]
+    art = billboard_art()
+    W,H = art.size
+    c = persp_coeffs(quad, [(0,0),(W,0),(W,H),(0,H)])
+    warped = art.transform(src.size, Image.PERSPECTIVE, c, Image.BICUBIC)
+    mask = Image.new('L', src.size, 0); ImageDraw.Draw(mask).polygon(quad, fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(0.6))
+    wa = Image.new('RGBA', src.size, (0,0,0,0)); wa.paste(warped, (0,0)); wa.putalpha(mask)
+    # floodlit: slight warm falloff from the lamps along the bottom edge
+    out = Image.alpha_composite(src.convert('RGBA'), wa).convert('RGB')
+    b = np.asarray(out).astype(np.float32)
+    yy = np.arange(b.shape[0])[:,None]
+    m = np.asarray(mask).astype(np.float32)/255
+    glow = np.clip((yy-96)/170, 0, 1)*m
+    b = np.clip(b + glow[...,None]*np.array([22,14,6]), 0, 255)
+    out = Image.fromarray(b.astype(np.uint8))
+    return finish_small(out, 'billboard')
+
+def finish_small(im, name):
+    w,h = im.size
+    im = im.crop((18, 18, w-18, h-18))
+    w,h = im.size
+    th = round(w*10/16)
+    top = max(0, (h-th)//2) if th <= h else 0
+    if th > h:
+        tw = round(h*16/10); im = im.crop(((w-tw)//2, 0, (w-tw)//2+tw, h))
+    else:
+        im = im.crop((0, top, w, top+th))
+    im = im.resize((1600,1000), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 60, 2))
+    im.save(OUT+name+'.png'); return im
+
+def shirts():
+    base = Image.open(P+'u1.jpg').convert('RGB')
+    s = 1086/1000
+    # black tee: white Arch logo across the chest
+    lg = logo('richie-r-logo-compact-dark.png', w=round(190*s))
+    cx, cy = round(303*s), round(250*s)
+    base = place(base, lg, cx-lg.width//2, cy-lg.height//2, ref=None, spec=0.0, blur=0.5)
+    # white tee: small RR monogram on the left chest
+    mg = logo('richie-r-monogram-light.png', h=round(38*s))
+    base = place(base, mg, round(745*s), round(215*s), spec=0.0, blur=0.5)
+    return finish_small(base, 'apparel')
 
 import sys
 for fn in sys.argv[1:]: globals()[fn]()
