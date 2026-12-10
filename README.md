@@ -9,7 +9,7 @@ No build step. Open `index.html` in a browser to preview. Hosted on GitHub Pages
 - Fixed neon "Richie R Projects" sign behind the page whose tubes light up in a flowing motion (static for reduced-motion visitors)
 - Glowing rounded hero panel, floating info cards, numbered service strip, pill buttons with arrow icons
 - Motion: word-by-word headline reveals, fade-up on scroll, magnetic buttons, cursor glow on cards, scrolling marquee, parallax gallery (CSS scroll-driven animations). All motion switches off for visitors who prefer reduced motion.
-- Quote form (opens an email to Hlubi.rrc@gmail.com), WhatsApp button, click-to-call, Google Maps link
+- Contact is email only: "Email us" button (admin@richierprojects.com) and a quote/info form that sends straight to that inbox via FormSubmit (falls back to the visitor's email app if sending fails). The first submission sends a one-time activation email to admin@richierprojects.com that must be confirmed.
 - SEO: meta description, Open Graph, LocalBusiness schema
 
 ## Files
