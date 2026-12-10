@@ -42,6 +42,19 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  // Neon background: full glow in the hero, fading to a faint outline as you scroll into the content
+  const hero = document.querySelector('.hero');
+  let neonTick = false;
+  const setNeon = () => {
+    neonTick = false;
+    const span = Math.max(1, (hero ? hero.offsetHeight : window.innerHeight) * 0.75);
+    const k = Math.min(1, Math.max(0, 1 - window.scrollY / span));
+    document.documentElement.style.setProperty('--neon-k', (k * k * (3 - 2 * k)).toFixed(3));
+  };
+  setNeon();
+  window.addEventListener('scroll', () => { if (!neonTick) { neonTick = true; requestAnimationFrame(setNeon); } }, { passive: true });
+  window.addEventListener('resize', setNeon, { passive: true });
+
   // Split headlines into words so they can rise in one after another
   document.querySelectorAll('.split').forEach(el => {
     let i = 0;
