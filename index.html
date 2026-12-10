@@ -38,17 +38,8 @@
     "image": "https://richieradebe07-ops.github.io/Richie-r-projects-website/assets/brand/favicon-512.png",
     "slogan": "Your Brand. Our Creativity. Greater Visibility.",
     "description": "Creative marketing, public relations, printing and branding company.",
-    "telephone": "+27731560260",
-    "email": "Hlubi.rrc@gmail.com",
+    "email": "admin@richierprojects.com",
     "areaServed": "KwaZulu-Natal, South Africa",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "66 Washington Road, Scottsville",
-      "addressLocality": "Pietermaritzburg",
-      "postalCode": "3201",
-      "addressRegion": "KwaZulu-Natal",
-      "addressCountry": "ZA"
-    },
     "makesOffer": [
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Marketing & Promotions"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Public Relations"}},
@@ -335,30 +326,32 @@
           <p class="label">Get in touch</p>
           <h2>Let’s build <span class="accent">your brand.</span></h2>
           <p class="lead">Tell us about your business and what you need. We’ll come back to you with ideas and a quote.</p>
-          <ul class="contact-list">
-            <li><span>Call</span><a href="tel:+27731560260">(+27) 73 156 0260</a></li>
-            <li><span>WhatsApp</span><a href="https://wa.me/27731560260" rel="noopener">Chat on WhatsApp</a></li>
-            <li><span>Email</span><a href="mailto:Hlubi.rrc@gmail.com">Hlubi.rrc@gmail.com</a></li>
-            <li><span>Studio</span><a href="https://www.google.com/maps/search/?api=1&amp;query=66+Washington+Road+Scottsville+Pietermaritzburg+3201" rel="noopener">66 Washington Road, Scottsville, Pietermaritzburg, 3201</a></li>
-          </ul>
+          <div class="email-cta">
+            <a class="pill magnetic" href="mailto:admin@richierprojects.com?subject=Quote%20or%20info%20request">Email us <span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span></a>
+            <a class="email-addr" href="mailto:admin@richierprojects.com">admin@richierprojects.com</a>
+          </div>
+          <p class="small">Or fill in the form and it comes straight to our inbox. We reply by email.</p>
         </div>
 
-        <form class="form reveal" id="quote-form">
+        <form class="form reveal" id="quote-form" action="https://formsubmit.co/admin@richierprojects.com" method="POST">
           <h3>Request a quote</h3>
           <label>Your name<input name="name" required autocomplete="name"></label>
-          <label>Phone or email<input name="contact" required autocomplete="email"></label>
+          <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+          <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
           <label>What do you need?
             <select name="service">
               <option>Marketing &amp; Promotions</option>
               <option>Public Relations</option>
               <option>Printing &amp; Promotional Materials</option>
               <option>Branding &amp; Advertising</option>
+              <option>General information</option>
               <option>Not sure yet</option>
             </select>
           </label>
           <label>Tell us more<textarea name="message" rows="4"></textarea></label>
-          <button class="pill" type="submit">Send request <span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
-          <p class="small">Opens your email app with the details filled in. Prefer to chat? Use WhatsApp.</p>
+          <button class="pill" type="submit">Send to our inbox <span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="small form-status" id="form-status" role="status" aria-live="polite">Sends straight to admin@richierprojects.com.</p>
         </form>
       </div>
     </section>
@@ -375,10 +368,6 @@
       <p>&copy; <span id="year">2026</span> Richie-R Projects</p>
     </div>
   </footer>
-
-  <a class="wa-float" href="https://wa.me/27731560260" aria-label="Chat on WhatsApp" rel="noopener">
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
-  </a>
 
   <script src="main.js" defer></script>
 </body>

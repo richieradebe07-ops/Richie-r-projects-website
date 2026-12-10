@@ -111,12 +111,44 @@
   // Footer year
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Quote form: opens the visitor's email app with the details filled in
-  document.getElementById('quote-form').addEventListener('submit', e => {
+  // Quote form: sends straight to admin@richierprojects.com via FormSubmit.
+  // If that fails (offline, service down), falls back to the visitor's email app.
+  const form = document.getElementById('quote-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    const f = new FormData(e.target);
-    const subject = `Quote request: ${f.get('service')}`;
-    const body = `Name: ${f.get('name')}\nContact: ${f.get('contact')}\nService: ${f.get('service')}\n\n${f.get('message') || ''}`;
-    window.location.href = `mailto:Hlubi.rrc@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const f = new FormData(form);
+    if (f.get('_honey')) return;
+    const subject = `Website request: ${f.get('service')} from ${f.get('name')}`;
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/admin@richierprojects.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: f.get('name'),
+          email: f.get('email'),
+          phone: f.get('phone') || '-',
+          service: f.get('service'),
+          message: f.get('message') || '-',
+          _subject: subject,
+          _replyto: f.get('email'),
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === 'false') throw new Error(data.message || res.status);
+      form.reset();
+      status.textContent = 'Thank you! Your request is in our inbox. We’ll reply by email soon.';
+    } catch (err) {
+      status.innerHTML = 'We couldn’t send that just now, so we’ve opened your email app instead. You can also email <a href="mailto:admin@richierprojects.com">admin@richierprojects.com</a>.';
+      const body = `Name: ${f.get('name')}\nEmail: ${f.get('email')}\nPhone: ${f.get('phone') || '-'}\nService: ${f.get('service')}\n\n${f.get('message') || ''}`;
+      window.location.href = `mailto:admin@richierprojects.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    } finally {
+      btn.disabled = false;
+    }
   });
 }
