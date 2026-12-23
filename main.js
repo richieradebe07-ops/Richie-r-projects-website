@@ -38,7 +38,7 @@
 
   // Header turns to frosted glass once you scroll past the top
   const header = document.querySelector('.site-header');
-  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 24);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -54,6 +54,104 @@
   setNeon();
   window.addEventListener('scroll', () => { if (!neonTick) { neonTick = true; requestAnimationFrame(setNeon); } }, { passive: true });
   window.addEventListener('resize', setNeon, { passive: true });
+
+  // Pause button for the moving background (remembered; not needed when reduced motion is on)
+  const motionBtn = document.querySelector('[data-motion]');
+  const setStill = off => { root.classList.toggle('still', off); motionBtn.textContent = off ? 'Play background motion' : 'Pause background motion'; };
+  let still = false;
+  try { still = localStorage.getItem('rr-motion') === 'off'; } catch (e) {}
+  motionBtn.hidden = reduceMotion;
+  setStill(still);
+  motionBtn.addEventListener('click', () => {
+    still = !still; setStill(still);
+    try { still ? localStorage.setItem('rr-motion', 'off') : localStorage.removeItem('rr-motion'); } catch (e) {}
+  });
+
+  // Glass tabs: one pill slides behind the active tab, and to whichever tab is hovered
+  document.querySelectorAll('[data-glass-tabs]').forEach(bar => {
+    const pill = document.createElement('span');
+    pill.className = 'glass-tabs__pill';
+    pill.setAttribute('aria-hidden', 'true');
+    bar.prepend(pill);
+    bar.classList.add('has-pill');
+    const moveTo = tab => {
+      if (!tab || !tab.offsetWidth) { pill.style.opacity = '0'; return; }
+      pill.style.opacity = '1';
+      pill.style.width = tab.offsetWidth + 'px';
+      pill.style.transform = `translateX(${tab.offsetLeft}px)`;
+    };
+    const rest = () => moveTo(bar.querySelector('.is-active'));
+    if (finePointer && !bar.hasAttribute('data-tablist')) {
+      bar.querySelectorAll('.glass-tabs__tab').forEach(t => t.addEventListener('mouseenter', () => moveTo(t)));
+      bar.addEventListener('mouseleave', rest);
+    }
+    bar.addEventListener('tabchange', rest);
+    const ro = new ResizeObserver(rest);
+    ro.observe(bar); bar.querySelectorAll('.glass-tabs__tab').forEach(t => ro.observe(t));
+    rest();
+  });
+
+  // The active menu tab follows the section on screen
+  const navBars = document.querySelectorAll('.nav, .dock');
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    navBars.forEach(bar => {
+      bar.querySelectorAll('[data-sec]').forEach(a => {
+        const on = a.dataset.sec === e.target.id;
+        a.classList.toggle('is-active', on);
+        on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+      });
+      bar.dispatchEvent(new Event('tabchange'));
+    });
+  }), { rootMargin: '-45% 0px -54% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+
+  // Service tabs: click or arrow keys. Hidden panels can still be found with the browser's search.
+  document.querySelectorAll('[data-tabs]').forEach(box => {
+    const bar = box.querySelector('[role="tablist"]');
+    const tabs = [...box.querySelectorAll('[role="tab"]')], panels = [...box.querySelectorAll('[role="tabpanel"]')];
+    const pick = (i, focus) => {
+      tabs.forEach((t, n) => {
+        const on = n === i;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        on ? panels[n].removeAttribute('hidden') : panels[n].setAttribute('hidden', 'until-found');
+      });
+      if (focus) tabs[i].focus({ preventScroll: true });
+      bar.scrollTo({ left: tabs[i].offsetLeft - (bar.clientWidth - tabs[i].offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+      bar.dispatchEvent(new Event('tabchange'));
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(i));
+      t.addEventListener('keydown', e => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        pick((to + tabs.length) % tabs.length, true);
+      });
+      panels[i].addEventListener('beforematch', () => pick(i));
+    });
+  });
+
+  // Hero examples: previous, next and "1 / 3"
+  document.querySelectorAll('[data-feat]').forEach(box => {
+    const slides = [...box.querySelectorAll('.slide')], [prev, next] = box.querySelectorAll('.feat-nav button'), count = box.querySelector('.feat-nav span');
+    let at = 0;
+    const go = by => {
+      slides[at].hidden = true;
+      at = (at + by + slides.length) % slides.length;
+      slides[at].hidden = false;
+      count.textContent = `${at + 1} / ${slides.length}`;
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+  });
+
+  // "Request a quote" on a service picks that service in the form
+  document.querySelectorAll('[data-service]').forEach(a => a.addEventListener('click', () => {
+    document.querySelector('#quote-form [name="service"]').value = a.dataset.service;
+  }));
 
   // Split headlines into words so they can rise in one after another
   document.querySelectorAll('.split').forEach(el => {
@@ -108,15 +206,6 @@
       btn.addEventListener('pointerleave', () => {
         btn.style.setProperty('--mx', '0px');
         btn.style.setProperty('--my', '0px');
-      });
-    });
-
-    // Red glow follows the cursor on service cards
-    document.querySelectorAll('.card').forEach(card => {
-      card.addEventListener('pointermove', e => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--gx', `${e.clientX - r.left}px`);
-        card.style.setProperty('--gy', `${e.clientY - r.top}px`);
       });
     });
   }

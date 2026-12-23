@@ -21,3 +21,9 @@ No build step. Open `index.html` in a browser to preview. Hosted on GitHub Pages
 ## Adding real photos
 - Hero: replace the `<div class="hero-visual">` block with `<img class="hero-photo" src="assets/hero.jpg" alt="...">`
 - Work gallery: the six tiles show realistic example concepts from `assets/work/`: AI-generated blank photos with the exact logos composited on by `tools/composite-photos.py`. To show a real project, put the photo in `assets/work/` and change that tile's `<img>` src and alt.
+
+## Glass and neon
+
+- Glass colours are the `--glass-*` variables in `styles.css`, with one set for dark grounds and one for light. Add the class `glass` to an element to use them, and never put glass inside glass.
+- The neon glow is baked into `assets/brand/neon-glow-dark.webp` and `-light.webp`. To rebuild it: `node tools/render-brand.js /tmp/brand && python3 tools/make-neon-glow.py /tmp/brand` (create `/tmp/brand` first).
+- Brightness of the sign: `--neon-op` and `--neon-glow-op` near the "Neon sign background" comment.
