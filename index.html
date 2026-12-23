@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Richie-R Projects | Marketing, PR, Printing &amp; Branding in Pietermaritzburg</title>
   <meta name="description" content="Richie-R Projects is a creative marketing, public relations, printing and branding company in Pietermaritzburg, KwaZulu-Natal. Your Brand. Our Creativity. Greater Visibility.">
   <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
@@ -53,14 +53,9 @@
   <!-- Fixed neon sign behind the page: glows in the hero, fades to a faint outline as you scroll -->
   <div class="neon-bg" aria-hidden="true">
     <div class="neon-sign">
-      <span class="neon-glows">
-        <span class="neon-wash"></span>
-        <span class="neon-glow-wrap neon-halo"><span class="neon-glow neon-name"></span><span class="neon-glow neon-script"></span></span>
-        <span class="neon-glow-wrap"><span class="neon-glow neon-name"></span><span class="neon-glow neon-script"></span></span>
-        <span class="neon-glow-wrap neon-edge"><span class="neon-glow neon-name"></span><span class="neon-glow neon-script"></span></span>
-      </span>
-      <span class="neon-tube neon-name"></span>
-      <span class="neon-tube neon-script"></span>
+      <span class="neon-glow"></span>
+      <span class="neon-tube neon-name"><i></i></span>
+      <span class="neon-tube neon-script"><i></i></span>
     </div>
   </div>
   <a class="skip" href="#main">Skip to content</a>
@@ -76,6 +71,7 @@
         </span>
       </a>
       <div class="header-tools">
+        <a class="pill pill-light pill-small header-cta" href="#contact">Get in touch <span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch theme">
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -84,12 +80,12 @@
         <span class="sr-only">Menu</span><span class="bar"></span><span class="bar"></span>
       </button>
       </div>
-      <nav id="nav" class="nav">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#work">Work</a>
-        <a href="#approach">Approach</a>
-        <a class="pill pill-light pill-small" href="#contact">Get in touch <span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <nav id="nav" class="nav glass-tabs" data-glass-tabs aria-label="Main">
+        <a class="glass-tabs__tab" data-sec="about" href="#about">About</a>
+        <a class="glass-tabs__tab" data-sec="services" href="#services">Services</a>
+        <a class="glass-tabs__tab" data-sec="work" href="#work">Work</a>
+        <a class="glass-tabs__tab" data-sec="approach" href="#approach">Approach</a>
+        <a class="pill pill-light pill-small menu-cta" href="#contact">Get in touch <span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </nav>
     </div>
   </header>
@@ -99,6 +95,14 @@
     <section id="top" class="hero">
       <div class="hero-panel">
         <div class="hero-bg" aria-hidden="true"><span class="glow glow-1"></span><span class="glow glow-2"></span><span class="grid-lines"></span></div>
+
+        <nav class="rail glass" aria-label="Page sections">
+          <a href="#about" aria-label="About"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span class="tip" aria-hidden="true">About</span></a>
+          <a href="#services" aria-label="Services"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM4 12.5l8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></svg><span class="tip" aria-hidden="true">Services</span></a>
+          <a href="#work" aria-label="Work"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 17 5-4 3.5 3 3.5-4 4.5 5"/></svg><span class="tip" aria-hidden="true">Work</span></a>
+          <a href="#approach" aria-label="Approach"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6"/></svg><span class="tip" aria-hidden="true">Approach</span></a>
+          <a href="#contact" aria-label="Get in touch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg><span class="tip" aria-hidden="true">Get in touch</span></a>
+        </nav>
 
         <div class="hero-copy">
           <p class="hello">Hey, we’re Richie-R Projects</p>
@@ -142,6 +146,33 @@
           <li><span>#03</span>Printing &amp; Promo Materials</li>
           <li><span>#04</span>Branding &amp; Advertising</li>
         </ol>
+
+        <div class="glass-row">
+          <div class="gpanel glass feat" data-feat role="group" aria-label="Example concepts">
+            <div class="slide">
+              <img src="assets/work/portfolio-vehicle-branding-800.webp" alt="" width="800" height="500">
+              <div><span class="gp-label">Branding &amp; Advertising</span><strong>Vehicle branding</strong><span class="gp-text">Example concept</span><a href="#work">See examples</a></div>
+            </div>
+            <div class="slide" hidden>
+              <img src="assets/work/portfolio-wall-mural-800.webp" alt="" width="800" height="500" loading="lazy" fetchpriority="low">
+              <div><span class="gp-label">Branding &amp; Advertising</span><strong>Wall murals</strong><span class="gp-text">Example concept</span><a href="#work">See examples</a></div>
+            </div>
+            <div class="slide" hidden>
+              <img src="assets/work/portfolio-shopfront-signage-800.webp" alt="" width="800" height="500" loading="lazy" fetchpriority="low">
+              <div><span class="gp-label">Branding &amp; Advertising</span><strong>Shopfront signage</strong><span class="gp-text">Example concept</span><a href="#work">See examples</a></div>
+            </div>
+            <div class="feat-nav"><button type="button" aria-label="Previous example"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><span aria-live="polite">1 / 3</span><button type="button" aria-label="Next example"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+          </div>
+          <dl class="gpanel glass quick">
+            <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM4 12.5l8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></svg><dd>4</dd><dt>integrated services</dt></div>
+            <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6"/></svg><dd>3</dd><dt>steps: concept, creation, visibility</dt></div>
+            <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><dd>KZN</dd><dt>Pietermaritzburg</dt></div>
+          </dl>
+          <a class="gpanel glass offer" href="#contact">
+            <span class="offer-top"><img src="assets/brand/richie-r-monogram-dark.svg" alt="" width="69" height="52"><span class="offer-ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+            <span><strong>Let’s build your brand.</strong><span class="gp-text">Tell us about your business and what you need.</span></span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -175,60 +206,85 @@
           <h2>An integrated range of services to support your brand.</h2>
         </div>
 
-        <div class="cards">
-          <article class="card reveal">
-            <span class="num">01</span>
-            <h3>Marketing &amp; Promotions</h3>
-            <p>Building awareness, engagement and positive brand recognition.</p>
-            <ul>
-              <li>Marketing strategy and campaign development</li>
-              <li>Brand awareness campaigns</li>
-              <li>Promotional activations and roadshows</li>
-              <li>Product launches and experiential marketing</li>
-              <li>Community and township marketing</li>
-              <li>Event marketing and promotions</li>
-            </ul>
-          </article>
-
-          <article class="card reveal">
-            <span class="num">02</span>
-            <h3>Public Relations</h3>
-            <p>Getting the right message to the right people.</p>
-            <ul>
-              <li>Public relations and publicity</li>
-              <li>Corporate communications</li>
-              <li>Media liaison</li>
-              <li>Brand messaging and positioning</li>
-              <li>Promotional content development</li>
-              <li>Campaign communication</li>
-            </ul>
-          </article>
-
-          <article class="card reveal">
-            <span class="num">03</span>
-            <h3>Printing &amp; Promotional Materials</h3>
-            <p>Helping your brand show up consistently across every touchpoint.</p>
-            <ul>
-              <li><strong>Paper &amp; corporate print:</strong> flyers, leaflets, posters, brochures, business cards, company profiles</li>
-              <li><strong>Banners &amp; signage:</strong> telescopic and promotional banners, signage, display materials</li>
-              <li><strong>Apparel &amp; merchandise:</strong> T-shirts, caps, bucket hats, branded uniforms, promotional items</li>
-            </ul>
-          </article>
-
-          <article class="card reveal">
-            <span class="num">04</span>
-            <h3>Branding &amp; Advertising</h3>
-            <p>Creating a strong physical presence for your brand.</p>
-            <ul>
-              <li>Wall murals and advertising wall paintings</li>
-              <li>Vehicle branding</li>
-              <li>Shopfront branding and signage</li>
-              <li>Office, window and glass-panel branding</li>
-              <li>Building and outdoor advertising</li>
-              <li>Event, gazebo and promotional-space branding</li>
-              <li>Large-format printing and promotional displays</li>
-            </ul>
-          </article>
+        <div class="svc reveal" data-tabs>
+          <div class="svc-tabs glass glass-tabs" role="tablist" aria-label="Services" data-glass-tabs data-tablist>
+            <button type="button" role="tab" id="tab-marketing" class="glass-tabs__tab is-active" aria-selected="true">Marketing</button>
+            <button type="button" role="tab" id="tab-pr" class="glass-tabs__tab" aria-selected="false" tabindex="-1">Public Relations</button>
+            <button type="button" role="tab" id="tab-printing" class="glass-tabs__tab" aria-selected="false" tabindex="-1">Printing</button>
+            <button type="button" role="tab" id="tab-branding" class="glass-tabs__tab" aria-selected="false" tabindex="-1">Branding</button>
+          </div>
+          <div class="svc-panels">
+            <div role="tabpanel" aria-labelledby="tab-marketing">
+              <div class="svc-panel glass">
+                <div class="svc-text">
+                  <span class="num">01</span>
+                  <h3>Marketing &amp; Promotions</h3>
+                  <p>Building awareness, engagement and positive brand recognition.</p>
+                  <a class="pill magnetic" href="#contact" data-service="Marketing &amp; Promotions">Request a quote <span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                </div>
+                <dl class="svc-facts">
+                  <div><dt>Strategy</dt><dd>Marketing strategy and campaign development</dd></div>
+                  <div><dt>Awareness</dt><dd>Brand awareness campaigns</dd></div>
+                  <div><dt>Roadshows</dt><dd>Promotional activations and roadshows</dd></div>
+                  <div><dt>Launches</dt><dd>Product launches and experiential marketing</dd></div>
+                  <div><dt>Community</dt><dd>Community and township marketing</dd></div>
+                  <div><dt>Events</dt><dd>Event marketing and promotions</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div role="tabpanel" aria-labelledby="tab-pr" hidden="until-found">
+              <div class="svc-panel glass">
+                <div class="svc-text">
+                  <span class="num">02</span>
+                  <h3>Public Relations</h3>
+                  <p>Getting the right message to the right people.</p>
+                  <a class="pill magnetic" href="#contact" data-service="Public Relations">Request a quote <span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                </div>
+                <dl class="svc-facts">
+                  <div><dt>Publicity</dt><dd>Public relations and publicity</dd></div>
+                  <div><dt>Corporate</dt><dd>Corporate communications</dd></div>
+                  <div><dt>Media</dt><dd>Media liaison</dd></div>
+                  <div><dt>Message</dt><dd>Brand messaging and positioning</dd></div>
+                  <div><dt>Content</dt><dd>Promotional content development</dd></div>
+                  <div><dt>Campaigns</dt><dd>Campaign communication</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div role="tabpanel" aria-labelledby="tab-printing" hidden="until-found">
+              <div class="svc-panel glass">
+                <div class="svc-text">
+                  <span class="num">03</span>
+                  <h3>Printing &amp; Promotional Materials</h3>
+                  <p>Helping your brand show up consistently across every touchpoint.</p>
+                  <a class="pill magnetic" href="#contact" data-service="Printing &amp; Promotional Materials">Request a quote <span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                </div>
+                <dl class="svc-facts">
+                  <div><dt>Paper &amp; corporate print</dt><dd>Flyers, leaflets, posters, brochures, business cards, company profiles</dd></div>
+                  <div><dt>Banners &amp; signage</dt><dd>Telescopic and promotional banners, signage, display materials</dd></div>
+                  <div><dt>Apparel &amp; merchandise</dt><dd>T-shirts, caps, bucket hats, branded uniforms, promotional items</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div role="tabpanel" aria-labelledby="tab-branding" hidden="until-found">
+              <div class="svc-panel glass">
+                <div class="svc-text">
+                  <span class="num">04</span>
+                  <h3>Branding &amp; Advertising</h3>
+                  <p>Creating a strong physical presence for your brand.</p>
+                  <a class="pill magnetic" href="#contact" data-service="Branding &amp; Advertising">Request a quote <span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                </div>
+                <dl class="svc-facts">
+                  <div><dt>Walls</dt><dd>Wall murals and advertising wall paintings</dd></div>
+                  <div><dt>Vehicles</dt><dd>Vehicle branding</dd></div>
+                  <div><dt>Shopfronts</dt><dd>Shopfront branding and signage</dd></div>
+                  <div><dt>Offices</dt><dd>Office, window and glass-panel branding</dd></div>
+                  <div><dt>Outdoor</dt><dd>Building and outdoor advertising</dd></div>
+                  <div><dt>Events</dt><dd>Event, gazebo and promotional-space branding</dd></div>
+                  <div><dt>Large format</dt><dd>Large-format printing and promotional displays</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -333,7 +389,7 @@
           <p class="small">Or fill in the form and it comes straight to our inbox. We reply by email.</p>
         </div>
 
-        <form class="form reveal" id="quote-form" action="https://formsubmit.co/admin@richierprojects.com" method="POST">
+        <form class="form glass reveal" id="quote-form" action="https://formsubmit.co/admin@richierprojects.com" method="POST">
           <h3>Request a quote</h3>
           <label>Your name<input name="name" required autocomplete="name"></label>
           <label>Your email<input name="email" type="email" required autocomplete="email"></label>
@@ -366,8 +422,17 @@
       <p><strong>Richard Radebe Projects (Pty) Ltd</strong><br>Reg. No. 2023/872730/07</p>
       <p>Marketing · Printing · Branding</p>
       <p>&copy; <span id="year">2026</span> Richie-R Projects</p>
+      <button type="button" class="motion-btn" data-motion hidden>Pause background motion</button>
     </div>
   </footer>
+
+  <nav class="dock glass glass-tabs" data-glass-tabs aria-label="Quick links">
+    <a class="glass-tabs__tab is-active" aria-current="true" data-sec="top" href="#top"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v8a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a class="glass-tabs__tab" data-sec="services" href="#services"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM4 12.5l8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></svg><span>Services</span></a>
+    <a class="glass-tabs__tab" data-sec="work" href="#work"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 17 5-4 3.5 3 3.5-4 4.5 5"/></svg><span>Work</span></a>
+    <a class="glass-tabs__tab" data-sec="approach" href="#approach"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6"/></svg><span>Approach</span></a>
+    <a class="glass-tabs__tab" data-sec="contact" href="#contact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg><span>Contact</span></a>
+  </nav>
 
   <script src="main.js" defer></script>
 </body>
